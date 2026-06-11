@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Add Product{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1>Add Product</h1>
+    <p class="subtitle">Add a new item to your inventory</p>
+  </div>
+</div>
+
+<div class="card" style="max-width:720px">
+  <div class="card-body">
+    <form method="POST">
+      {{ form.hidden_tag() }}
+      <div class="form-row">
+        <div class="form-group">
+          <label>Product Name</label>
+          {{ form.item_name(class="form-control", placeholder="e.g. Laptop") }}
+        </div>
+        <div class="form-group">
+          <label>Item Code</label>
+          {{ form.item_code(class="form-control", placeholder="e.g. LAP001") }}
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Category</label>
+          {{ form.category(class="form-control") }}
+        </div>
+        <div class="form-group">
+          <label>Supplier</label>
+          {{ form.supplier(class="form-control") }}
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Quantity</label>
+          {{ form.quantity(class="form-control", placeholder="0") }}
+        </div>
+        <div class="form-group">
+          <label>Unit Price ($)</label>
+          {{ form.price(class="form-control", placeholder="0.00") }}
+        </div>
+      </div>
+
+      <div style="margin-top:24px">
+        {{ form.submit(class="btn btn-primary", style="width:100%") }}
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

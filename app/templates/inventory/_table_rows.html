@@ -1,0 +1,36 @@
+{% for item in items %}
+<tr>
+  <td><a href="{{ url_for('inventory.product_detail', item_id=item.id) }}">{{ item.item_code }}</a></td>
+  <td><strong style="color:var(--text-primary)">{{ item.item_name }}</strong></td>
+  <td><span class="badge badge-neutral">{{ item.category }}</span></td>
+  <td>
+    {% if item.quantity < 10 %}
+      <span class="badge badge-warning">{{ item.quantity }}</span>
+    {% elif item.quantity == 0 %}
+      <span class="badge badge-danger">{{ item.quantity }}</span>
+    {% else %}
+      <span class="badge badge-success">{{ item.quantity }}</span>
+    {% endif %}
+  </td>
+  <td>${{ "%.2f"|format(item.price) }}</td>
+  <td>{{ item.supplier }}</td>
+  <td style="text-align:right;white-space:nowrap">
+    <a href="{{ url_for('inventory.product_detail', item_id=item.id) }}" class="btn btn-xs btn-ghost">👁️</a>
+    <a href="{{ url_for('inventory.stock_in', item_id=item.id) }}" class="btn btn-xs btn-success" style="background:rgba(34,197,94,0.15);color:var(--success);border:1px solid rgba(34,197,94,0.2)">+In</a>
+    <a href="{{ url_for('inventory.stock_out', item_id=item.id) }}" class="btn btn-xs btn-warning" style="background:rgba(245,158,11,0.15);color:var(--warning);border:1px solid rgba(245,158,11,0.2)">-Out</a>
+    <a href="{{ url_for('inventory.edit_item', item_id=item.id) }}" class="btn btn-xs btn-secondary">Edit</a>
+    <a href="{{ url_for('inventory.delete_item', item_id=item.id) }}" class="btn btn-xs btn-danger" onclick="return confirm('Delete this item?')">Delete</a>
+  </td>
+</tr>
+{% else %}
+<tr>
+  <td colspan="7">
+    <div class="empty-state">
+      <div class="empty-icon">📦</div>
+      <h3>No products found</h3>
+      <p>{% if search %}Try a different search term.{% else %}Get started by adding your first product.{% endif %}</p>
+      <a href="{{ url_for('inventory.add_item') }}" class="btn btn-primary">Add Product</a>
+    </div>
+  </td>
+</tr>
+{% endfor %}

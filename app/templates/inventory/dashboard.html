@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1>Dashboard</h1>
+    <p class="subtitle">Overview of your inventory</p>
+  </div>
+</div>
+
+<div class="stats-grid">
+  <div class="stat-card">
+    <div class="stat-icon products">📦</div>
+    <div class="stat-value">{{ stats.total_items }}</div>
+    <div class="stat-label">Total Products</div>
+    <div class="stat-glow" style="background:var(--accent)"></div>
+  </div>
+
+  <div class="stat-card">
+    <div class="stat-icon categories">🏷️</div>
+    <div class="stat-value">{{ stats.categories }}</div>
+    <div class="stat-label">Categories</div>
+    <div class="stat-glow" style="background:var(--info)"></div>
+  </div>
+
+  <div class="stat-card">
+    <div class="stat-icon low-stock">⚠️</div>
+    <div class="stat-value">{{ stats.low_stock }}</div>
+    <div class="stat-label">Low Stock</div>
+    <div class="stat-glow" style="background:var(--warning)"></div>
+  </div>
+
+  <div class="stat-card">
+    <div class="stat-icon value">💰</div>
+    <div class="stat-value">${{ "{:,.0f}".format(stats.total_value) }}</div>
+    <div class="stat-label">Inventory Value</div>
+    <div class="stat-glow" style="background:#8b5cf6"></div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-header">
+    <h3>Recent Items</h3>
+    <a href="{{ url_for('inventory.inventory_list') }}" class="btn btn-sm btn-secondary">View All</a>
+  </div>
+  <div class="card-body" style="padding:0">
+    <div class="table-container" style="border:none;border-radius:0">
+      <table>
+        <thead>
+          <tr><th>Code</th><th>Name</th><th>Category</th><th>Quantity</th><th>Price</th></tr>
+        </thead>
+        <tbody>
+          {% for item in items %}
+          <tr>
+            <td><a href="{{ url_for('inventory.product_detail', item_id=item.id) }}">{{ item.item_code }}</a></td>
+            <td>{{ item.item_name }}</td>
+            <td><span class="badge badge-neutral">{{ item.category }}</span></td>
+            <td>
+              {% if item.quantity < 10 %}<span class="badge badge-warning">{{ item.quantity }}</span>
+              {% else %}<span class="badge badge-success">{{ item.quantity }}</span>
+              {% endif %}
+            </td>
+            <td>${{ "%.2f"|format(item.price) }}</td>
+          </tr>
+          {% else %}
+          <tr><td colspan="5"><div class="empty-state"><p>No items yet.</p><a href="{{ url_for('inventory.add_item') }}" class="btn btn-primary">Add Your First Item</a></div></td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

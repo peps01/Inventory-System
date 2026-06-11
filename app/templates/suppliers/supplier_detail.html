@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}{{ supplier.name }}{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1>{{ supplier.name }}</h1>
+    <p class="subtitle">Supplier Details</p>
+  </div>
+  <div style="display:flex;gap:8px">
+    <a href="{{ url_for('suppliers.edit_supplier', sup_id=supplier.id) }}" class="btn btn-secondary">Edit</a>
+    <a href="{{ url_for('suppliers.delete_supplier', sup_id=supplier.id) }}" class="btn btn-danger" onclick="return confirm('Delete this supplier?')">Delete</a>
+  </div>
+</div>
+
+<div class="card" style="max-width:600px">
+  <div class="card-header"><h3>Supplier Information</h3></div>
+  <div class="card-body">
+    <div class="details-grid">
+      <div class="detail-item">
+        <div class="detail-label">Company Name</div>
+        <div class="detail-value">{{ supplier.name }}</div>
+      </div>
+      <div class="detail-item">
+        <div class="detail-label">Contact Person</div>
+        <div class="detail-value">{{ supplier.contact_person or '—' }}</div>
+      </div>
+      <div class="detail-item">
+        <div class="detail-label">Phone</div>
+        <div class="detail-value">{{ supplier.phone or '—' }}</div>
+      </div>
+      <div class="detail-item">
+        <div class="detail-label">Email</div>
+        <div class="detail-value">{{ supplier.email or '—' }}</div>
+      </div>
+      <div class="detail-item" style="grid-column:1/-1">
+        <div class="detail-label">Address</div>
+        <div class="detail-value">{{ supplier.address or '—' }}</div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

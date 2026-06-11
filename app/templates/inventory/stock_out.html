@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Stock Out{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1>Stock Out</h1>
+    <p class="subtitle">{{ item.item_name }} ({{ item.item_code }}) &mdash; Current stock: {{ item.quantity }}</p>
+  </div>
+</div>
+
+<div class="card" style="max-width:480px">
+  <div class="card-body">
+    <form method="POST">
+      {{ form.hidden_tag() }}
+      <div class="form-group">
+        <label>Quantity to Deduct</label>
+        {{ form.quantity(class="form-control", placeholder="e.g. 2", min="1", max=item.quantity) }}
+        {% for error in form.quantity.errors %}
+          <div class="form-error">{{ error }}</div>
+        {% endfor %}
+      </div>
+      <div class="form-group">
+        <label>Reason (optional)</label>
+        {{ form.notes(class="form-control", placeholder="e.g. Customer order #1234") }}
+      </div>
+      <div style="display:flex;gap:12px">
+        {{ form.submit(class="btn btn-danger", value="Deduct Stock") }}
+        <a href="{{ url_for('inventory.inventory_list') }}" class="btn btn-secondary">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

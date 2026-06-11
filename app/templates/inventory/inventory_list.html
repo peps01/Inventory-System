@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+{% block title %}Inventory{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1>Inventory</h1>
+    <p class="subtitle" id="inventorySubtitle">{{ total }} product{{ 's' if total != 1 else '' }} total</p>
+  </div>
+  <a href="{{ url_for('inventory.add_item') }}" class="btn btn-primary">+ Add Product</a>
+</div>
+
+<div class="card">
+  <div class="card-body">
+    <div class="toolbar">
+      <div class="toolbar-search">
+        <input type="text" id="inventorySearch" class="form-control" placeholder="Search products..." value="{{ search }}">
+      </div>
+
+      <select id="filterCategory" onchange="updateInventory()">
+        <option value="">All Categories</option>
+        {% for c in categories %}
+          <option value="{{ c }}" {{ 'selected' if category_filter == c }}>{{ c }}</option>
+        {% endfor %}
+      </select>
+
+      <select id="filterSupplier" onchange="updateInventory()">
+        <option value="">All Suppliers</option>
+        {% for s in suppliers %}
+          <option value="{{ s }}" {{ 'selected' if supplier_filter == s }}>{{ s }}</option>
+        {% endfor %}
+      </select>
+
+      <select id="filterSort" onchange="updateInventory()">
+        <option value="created_at_desc" {{ 'selected' if sort_by == 'created_at' and sort_dir == -1 }}>Newest</option>
+        <option value="created_at_asc" {{ 'selected' if sort_by == 'created_at' and sort_dir == 1 }}>Oldest</option>
+        <option value="item_name_asc" {{ 'selected' if sort_by == 'item_name' and sort_dir == 1 }}>Name A-Z</option>
+        <option value="item_name_desc" {{ 'selected' if sort_by == 'item_name' and sort_dir == -1 }}>Name Z-A</option>
+        <option value="price_asc" {{ 'selected' if sort_by == 'price' and sort_dir == 1 }}>Price Low</option>
+        <option value="price_desc" {{ 'selected' if sort_by == 'price' and sort_dir == -1 }}>Price High</option>
+        <option value="quantity_asc" {{ 'selected' if sort_by == 'quantity' and sort_dir == 1 }}>Stock Low</option>
+        <option value="quantity_desc" {{ 'selected' if sort_by == 'quantity' and sort_dir == -1 }}>Stock High</option>
+      </select>
+    </div>
+
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>Code</th>
+            <th>Product</th>
+            <th>Category</th>
+            <th>Qty</th>
+            <th>Price</th>
+            <th>Supplier</th>
+            <th style="text-align:right">Actions</th>
+          </tr>
+        </thead>
+        <tbody id="inventoryTableBody">
+          {% include "inventory/_table_rows.html" %}
+        </tbody>
+      </table>
+    </div>
+
+    <div id="inventoryPagination">
+      {% include "inventory/_pagination.html" %}
+    </div>
+  </div>
+</div>
+
+<script>
+function updateInventory(page) {
+  var search = document.getElementById("inventorySearch").value;
+  var category = document.getElementById("filterCategory").value;
+  var supplier = document.getElementById("filterSupplier").value;
+  var sortVal = document.getElementById("filterSort").value;
+  var parts = sortVal.split("_");
+  var sort_by = parts.slice(0, -1).join("_");
+  var sort_dir = parts[parts.length - 1] === "asc" ? "asc" : "desc";
+  page = page || 1;
+
+  var params = new URLSearchParams({
+    search: search,
+    category: category,
+    supplier: supplier,
+    sort_by: sort_by,
+    sort_dir: sort_dir,
+    page: page
+  });
+
+  fetch("/inventory/api/list?" + params.toString())
+    .then(function (r) { return r.json(); })
+    .then(function (data) {
+      document.getElementById("inventoryTableBody").innerHTML = data.rows;
+      document.getElementById("inventoryPagination").innerHTML = data.pagination;
+      var sub = document.getElementById("inventorySubtitle");
+      if (sub) sub.textContent = data.total + " product" + (data.total !== 1 ? "s" : "") + " total";
+      attachPaginationHandlers();
+    });
+}
+
+function attachPaginationHandlers() {
+  document.querySelectorAll("#inventoryPagination .page-btn:not([disabled])").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var pg = parseInt(this.getAttribute("data-page"));
+      if (!isNaN(pg)) updateInventory(pg);
+    });
+  });
+}
+
+document.addEventListener("DOMContentLoaded", function () {
+  attachPaginationHandlers();
+});
+</script>
+{% endblock %}
