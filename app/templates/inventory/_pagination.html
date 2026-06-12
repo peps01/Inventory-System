@@ -1,0 +1,13 @@
+{% if total_pages > 1 %}
+<div class="pagination">
+  <button class="page-btn {{ 'disabled' if page <= 1 }}" data-page="{{ page - 1 }}" {{ 'disabled' if page <= 1 }}>‹</button>
+  {% for p in range(1, total_pages + 1) %}
+    {% if p == page or p <= 3 or p > total_pages - 2 or (p >= page - 1 and p <= page + 1) %}
+      <button class="page-btn {{ 'active' if p == page }}" data-page="{{ p }}">{{ p }}</button>
+    {% elif p == page - 2 or p == page + 2 %}
+      <span class="page-btn" style="border:none;cursor:default">…</span>
+    {% endif %}
+  {% endfor %}
+  <button class="page-btn {{ 'disabled' if page >= total_pages }}" data-page="{{ page + 1 }}" {{ 'disabled' if page >= total_pages }}>›</button>
+</div>
+{% endif %}

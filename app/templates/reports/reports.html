@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Reports{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1>Reports</h1>
+    <p class="subtitle">View and export inventory reports</p>
+  </div>
+</div>
+
+<div class="stats-grid">
+  <a href="{{ url_for('reports.inventory_report') }}" class="stat-card" style="text-decoration:none;color:inherit">
+    <div class="stat-icon products">📦</div>
+    <div class="stat-value">Inventory</div>
+    <div class="stat-label">Full inventory report with values</div>
+    <div class="stat-glow" style="background:var(--accent)"></div>
+  </a>
+
+  <a href="{{ url_for('reports.low_stock_report') }}" class="stat-card" style="text-decoration:none;color:inherit">
+    <div class="stat-icon low-stock">⚠️</div>
+    <div class="stat-value">Low Stock</div>
+    <div class="stat-label">Items below threshold</div>
+    <div class="stat-glow" style="background:var(--warning)"></div>
+  </a>
+
+  <a href="{{ url_for('reports.activity_logs') }}" class="stat-card" style="text-decoration:none;color:inherit">
+    <div class="stat-icon categories">📋</div>
+    <div class="stat-value">Activity Logs</div>
+    <div class="stat-label">Recent inventory changes</div>
+    <div class="stat-glow" style="background:var(--info)"></div>
+  </a>
+</div>
+{% endblock %}

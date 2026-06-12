@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% block title %}Register{% endblock %}
+{% block auth_content %}
+<div class="auth-page">
+  <div class="auth-bg-glow g1"></div>
+  <div class="auth-bg-glow g2"></div>
+
+  <div class="auth-card glass">
+    <div class="auth-logo">
+      <div class="logo-badge">IP</div>
+      <h1>Inventory Pro</h1>
+      <p>Create your account</p>
+    </div>
+
+    <form method="POST">
+      {{ form.hidden_tag() }}
+      <div class="form-row">
+        <div class="form-group">
+          <label>Username</label>
+          {{ form.username(class="form-control", placeholder="Choose a username") }}
+          {% for error in form.username.errors %}
+            <div class="form-error">{{ error }}</div>
+          {% endfor %}
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          {{ form.email(class="form-control", placeholder="Enter your email") }}
+          {% for error in form.email.errors %}
+            <div class="form-error">{{ error }}</div>
+          {% endfor %}
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Full Name</label>
+          {{ form.full_name(class="form-control", placeholder="Enter your full name") }}
+          {% for error in form.full_name.errors %}
+            <div class="form-error">{{ error }}</div>
+          {% endfor %}
+        </div>
+        <div class="form-group">
+          <label>Gender</label>
+          {{ form.gender(class="form-control") }}
+          {% for error in form.gender.errors %}
+            <div class="form-error">{{ error }}</div>
+          {% endfor %}
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Password</label>
+        <div class="password-input-wrapper">
+          {{ form.password(class="form-control", placeholder="Create a password", id="regPassword") }}
+          <button type="button" class="password-toggle" onclick="togglePassword('regPassword', this)">👁️</button>
+        </div>
+        {% for error in form.password.errors %}
+          <div class="form-error">{{ error }}</div>
+        {% endfor %}
+        <div class="password-strength" id="passwordStrength">
+          <div class="bar" data-index="0"></div>
+          <div class="bar" data-index="1"></div>
+          <div class="bar" data-index="2"></div>
+          <div class="bar" data-index="3"></div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Confirm Password</label>
+        <div class="password-input-wrapper">
+          {{ form.confirm_password(class="form-control", placeholder="Confirm your password") }}
+        </div>
+        {% for error in form.confirm_password.errors %}
+          <div class="form-error">{{ error }}</div>
+        {% endfor %}
+      </div>
+
+      {{ form.submit(class="btn btn-primary", style="width:100%;padding:12px;font-size:15px") }}
+    </form>
+
+    <div class="auth-footer">
+      Already have an account? <a href="{{ url_for('auth.login') }}">Login</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

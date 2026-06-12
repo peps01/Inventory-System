@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Suppliers{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1>Suppliers</h1>
+    <p class="subtitle">{{ suppliers|length }} supplier{{ 's' if suppliers|length != 1 else '' }}</p>
+  </div>
+  <a href="{{ url_for('suppliers.add_supplier') }}" class="btn btn-primary">+ Add Supplier</a>
+</div>
+
+<div class="card">
+  <div class="card-body" style="padding:0">
+    <div class="table-container" style="border:none;border-radius:0">
+      <table>
+        <thead>
+          <tr><th>Name</th><th>Contact</th><th>Phone</th><th>Email</th><th style="text-align:right">Actions</th></tr>
+        </thead>
+        <tbody>
+          {% for s in suppliers %}
+          <tr>
+            <td><a href="{{ url_for('suppliers.supplier_detail', sup_id=s.id) }}"><strong style="color:var(--text-primary)">{{ s.name }}</strong></a></td>
+            <td>{{ s.contact_person or '—' }}</td>
+            <td>{{ s.phone or '—' }}</td>
+            <td>{{ s.email or '—' }}</td>
+            <td style="text-align:right">
+              <a href="{{ url_for('suppliers.supplier_detail', sup_id=s.id) }}" class="btn btn-xs btn-ghost">👁️</a>
+              <a href="{{ url_for('suppliers.edit_supplier', sup_id=s.id) }}" class="btn btn-xs btn-secondary">Edit</a>
+              <a href="{{ url_for('suppliers.delete_supplier', sup_id=s.id) }}" class="btn btn-xs btn-danger" onclick="return confirm('Delete this supplier?')">Delete</a>
+            </td>
+          </tr>
+          {% else %}
+          <tr><td colspan="5"><div class="empty-state"><div class="empty-icon">🚚</div><h3>No suppliers</h3><p>Add your first supplier.</p><a href="{{ url_for('suppliers.add_supplier') }}" class="btn btn-primary">Add Supplier</a></div></td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

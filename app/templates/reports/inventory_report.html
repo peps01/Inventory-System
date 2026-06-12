@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Inventory Report{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1>Inventory Report</h1>
+    <p class="subtitle">Total value: ${{ "{:,.2f}".format(total_value) }}</p>
+  </div>
+  <div style="display:flex;gap:8px">
+    <a href="{{ url_for('reports.export_inventory_csv') }}" class="btn btn-secondary">📥 CSV</a>
+    <button class="btn btn-secondary" onclick="window.print()">🖨️ Print</button>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-body" style="padding:0">
+    <div class="table-container" style="border:none;border-radius:0">
+      <table>
+        <thead>
+          <tr><th>Code</th><th>Product</th><th>Category</th><th>Qty</th><th>Price</th><th>Total</th></tr>
+        </thead>
+        <tbody>
+          {% for item in items %}
+          <tr>
+            <td>{{ item.item_code }}</td>
+            <td>{{ item.item_name }}</td>
+            <td><span class="badge badge-neutral">{{ item.category }}</span></td>
+            <td>{{ item.quantity }}</td>
+            <td>${{ "%.2f"|format(item.price) }}</td>
+            <td><strong>${{ "%.2f"|format(item.quantity * item.price) }}</strong></td>
+          </tr>
+          {% else %}
+          <tr><td colspan="6"><div class="empty-state"><p>No items.</p></div></td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}Activity Logs{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1>Activity Logs</h1>
+    <p class="subtitle">Recent inventory changes</p>
+  </div>
+  <a href="{{ url_for('reports.export_logs_csv') }}" class="btn btn-secondary">📥 CSV</a>
+</div>
+
+<div class="card">
+  <div class="card-body" style="padding:0">
+    <div class="table-container" style="border:none;border-radius:0">
+      <table>
+        <thead>
+          <tr><th>Time</th><th>Item</th><th>Action</th><th>Qty Change</th><th>Notes</th></tr>
+        </thead>
+        <tbody>
+          {% for log in logs %}
+          <tr>
+            <td style="color:var(--text-muted);font-size:13px">{{ log.timestamp.strftime('%Y-%m-%d %H:%M') if log.timestamp else '—' }}</td>
+            <td>{{ log.item_name }}</td>
+            <td>
+              {% if log.action == 'created' %}
+                <span class="badge badge-success">Created</span>
+              {% elif log.action == 'deleted' %}
+                <span class="badge badge-danger">Deleted</span>
+              {% elif log.action == 'stock_in' %}
+                <span class="badge badge-success">Stock In</span>
+              {% elif log.action == 'stock_out' %}
+                <span class="badge badge-warning">Stock Out</span>
+              {% elif log.action == 'quantity_adjusted' %}
+                <span class="badge badge-info">Adjusted</span>
+              {% else %}
+                <span class="badge badge-neutral">{{ log.action }}</span>
+              {% endif %}
+            </td>
+            <td>
+              {% if log.quantity_change > 0 %}
+                <span style="color:var(--success)">+{{ log.quantity_change }}</span>
+              {% elif log.quantity_change < 0 %}
+                <span style="color:var(--danger)">{{ log.quantity_change }}</span>
+              {% else %}
+                —
+              {% endif %}
+            </td>
+            <td style="color:var(--text-muted);font-size:13px">{{ log.notes or '—' }}</td>
+          </tr>
+          {% else %}
+          <tr><td colspan="5"><div class="empty-state"><p>No activity yet.</p></div></td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

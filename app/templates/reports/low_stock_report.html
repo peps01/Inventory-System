@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Low Stock Report{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1>Low Stock Report</h1>
+    <p class="subtitle">Items with quantity below {{ threshold }}</p>
+  </div>
+  <a href="{{ url_for('reports.export_low_stock_csv', threshold=threshold) }}" class="btn btn-secondary">📥 CSV</a>
+</div>
+
+<div class="card">
+  <div class="card-body" style="padding:0">
+    <div class="table-container" style="border:none;border-radius:0">
+      <table>
+        <thead>
+          <tr><th>Code</th><th>Product</th><th>Category</th><th>Quantity</th><th>Supplier</th></tr>
+        </thead>
+        <tbody>
+          {% for item in items %}
+          <tr>
+            <td>{{ item.item_code }}</td>
+            <td>{{ item.item_name }}</td>
+            <td><span class="badge badge-neutral">{{ item.category }}</span></td>
+            <td><span class="badge {% if item.quantity == 0 %}badge-danger{% else %}badge-warning{% endif %}">{{ item.quantity }}</span></td>
+            <td>{{ item.supplier }}</td>
+          </tr>
+          {% else %}
+          <tr><td colspan="5"><div class="empty-state"><div class="empty-icon">✅</div><h3>All stocked up</h3><p>No items below the threshold.</p></div></td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

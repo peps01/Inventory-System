@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}{{ item.item_name }}{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1>{{ item.item_name }}</h1>
+    <p class="subtitle">{{ item.item_code }}</p>
+  </div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <a href="{{ url_for('inventory.stock_in', item_id=item.id) }}" class="btn btn-success" style="background:rgba(34,197,94,0.15);color:var(--success);border:1px solid rgba(34,197,94,0.2)">+ Stock In</a>
+    <a href="{{ url_for('inventory.stock_out', item_id=item.id) }}" class="btn btn-warning" style="background:rgba(245,158,11,0.15);color:var(--warning);border:1px solid rgba(245,158,11,0.2)">- Stock Out</a>
+    <a href="{{ url_for('inventory.edit_item', item_id=item.id) }}" class="btn btn-secondary">Edit</a>
+    <a href="{{ url_for('inventory.delete_item', item_id=item.id) }}" class="btn btn-danger" onclick="return confirm('Delete this item?')">Delete</a>
+  </div>
+</div>
+
+<div class="stats-grid">
+  <div class="stat-card">
+    <div class="stat-icon products">📦</div>
+    <div class="stat-value">{{ item.quantity }}</div>
+    <div class="stat-label">In Stock</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon value">💰</div>
+    <div class="stat-value">${{ "%.2f"|format(item.price) }}</div>
+    <div class="stat-label">Unit Price</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon categories">📊</div>
+    <div class="stat-value">${{ "%.2f"|format(item.quantity * item.price) }}</div>
+    <div class="stat-label">Total Value</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon low-stock">🏷️</div>
+    <div class="stat-value" style="font-size:20px">{{ item.category }}</div>
+    <div class="stat-label">Category</div>
+  </div>
+</div>
+
+<div class="card" style="max-width:600px">
+  <div class="card-header"><h3>Product Information</h3></div>
+  <div class="card-body">
+    <div class="details-grid">
+      <div class="detail-item">
+        <div class="detail-label">Item Code</div>
+        <div class="detail-value">{{ item.item_code }}</div>
+      </div>
+      <div class="detail-item">
+        <div class="detail-label">Category</div>
+        <div class="detail-value">{{ item.category }}</div>
+      </div>
+      <div class="detail-item">
+        <div class="detail-label">Quantity</div>
+        <div class="detail-value">{{ item.quantity }}</div>
+      </div>
+      <div class="detail-item">
+        <div class="detail-label">Unit Price</div>
+        <div class="detail-value">${{ "%.2f"|format(item.price) }}</div>
+      </div>
+      <div class="detail-item">
+        <div class="detail-label">Supplier</div>
+        <div class="detail-value">{{ item.supplier }}</div>
+      </div>
+      <div class="detail-item">
+        <div class="detail-label">Total Value</div>
+        <div class="detail-value">${{ "%.2f"|format(item.quantity * item.price) }}</div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

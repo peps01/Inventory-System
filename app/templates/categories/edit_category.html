@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Edit Category{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1>Edit Category</h1>
+    <p class="subtitle">{{ category.name }}</p>
+  </div>
+</div>
+
+<div class="card" style="max-width:480px">
+  <div class="card-body">
+    <form method="POST">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <div class="form-group">
+        <label>Category Name</label>
+        <input type="text" name="name" class="form-control" value="{{ category.name }}" required>
+      </div>
+      <div class="form-group">
+        <label>Description</label>
+        <textarea name="description" class="form-control" rows="3">{{ category.description }}</textarea>
+      </div>
+      <div style="display:flex;gap:12px">
+        <button type="submit" class="btn btn-primary">Update Category</button>
+        <a href="{{ url_for('categories.category_list') }}" class="btn btn-secondary">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

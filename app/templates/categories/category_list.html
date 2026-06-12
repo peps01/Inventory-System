@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Categories{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1>Categories</h1>
+    <p class="subtitle">{{ categories|length }} categor{{ 'ies' if categories|length != 1 else 'y' }}</p>
+  </div>
+  <a href="{{ url_for('categories.add_category') }}" class="btn btn-primary">+ Add Category</a>
+</div>
+
+<div class="card">
+  <div class="card-body" style="padding:0">
+    <div class="table-container" style="border:none;border-radius:0">
+      <table>
+        <thead>
+          <tr><th>Name</th><th>Description</th><th style="text-align:right">Actions</th></tr>
+        </thead>
+        <tbody>
+          {% for cat in categories %}
+          <tr>
+            <td><strong style="color:var(--text-primary)">{{ cat.name }}</strong></td>
+            <td>{{ cat.description or '—' }}</td>
+            <td style="text-align:right">
+              <a href="{{ url_for('categories.edit_category', cat_id=cat.id) }}" class="btn btn-xs btn-secondary">Edit</a>
+              <a href="{{ url_for('categories.delete_category', cat_id=cat.id) }}" class="btn btn-xs btn-danger" onclick="return confirm('Delete this category?')">Delete</a>
+            </td>
+          </tr>
+          {% else %}
+          <tr><td colspan="3"><div class="empty-state"><div class="empty-icon">🏷️</div><h3>No categories</h3><p>Create your first category.</p><a href="{{ url_for('categories.add_category') }}" class="btn btn-primary">Add Category</a></div></td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}
